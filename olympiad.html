@@ -13,6 +13,7 @@
     --white: #ffffff;
     --gray: #b8b8b8;
     --light: #f5f5f5;
+    --green: #00E676;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -53,9 +54,7 @@
     text-transform: uppercase;
   }
 
-  .logo span {
-    color: var(--red);
-  }
+  .logo span { color: var(--red); }
 
   nav a {
     color: var(--white);
@@ -67,6 +66,37 @@
   }
 
   nav a:hover { color: var(--red); }
+
+  /* Кнопка MAX */
+  .btn-max {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border: 2px solid var(--red);
+    transition: all 0.2s;
+    white-space: nowrap;
+    margin-left: 1.5rem;
+  }
+
+  .btn-max:hover {
+    background: var(--white);
+    color: var(--red);
+    border-color: var(--white);
+  }
+
+  .btn-max svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
 
   /* ===== ГЕРОЙ ===== */
   .hero {
@@ -137,9 +167,7 @@
     margin-top: 2rem;
   }
 
-  .meta-item {
-    text-align: center;
-  }
+  .meta-item { text-align: center; }
 
   .meta-value {
     font-size: 1.5rem;
@@ -263,10 +291,7 @@
     margin-top: 1.5rem;
   }
 
-  .rules-box ul {
-    list-style: none;
-    padding: 0;
-  }
+  .rules-box ul { list-style: none; padding: 0; }
 
   .rules-box li {
     padding: 0.5rem 0;
@@ -287,10 +312,10 @@
 
   .rules-box li.ok::before {
     content: '✓';
-    color: #3ddc84;
+    color: var(--green);
   }
 
-  /* ===== РЕГИСТРАЦИЯ ===== */
+  /* ===== CTA БЛОК ===== */
   .cta-block {
     background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
     border-radius: 12px;
@@ -344,6 +369,90 @@
   }
 
   .btn-outline:hover {
+    background: var(--white);
+    color: var(--red);
+  }
+
+  /* ===== СЕКЦИЯ АПЕЛЛЯЦИИ И КОНТАКТОВ ===== */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .action-card {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .action-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--red);
+  }
+
+  .action-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(200, 16, 46, 0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .action-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--red);
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .action-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+
+  .action-card p {
+    font-size: 0.92rem;
+    color: var(--gray);
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .action-card .btn {
+    padding: 0.85rem 1.5rem;
+    font-size: 0.85rem;
+    background: var(--red);
+    color: var(--white);
+    box-shadow: none;
+    text-align: center;
+  }
+
+  .action-card .btn:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(200, 16, 46, 0.3);
+  }
+
+  .action-card .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+  }
+
+  .action-card .btn-secondary:hover {
     background: var(--white);
     color: var(--red);
   }
@@ -422,6 +531,7 @@
     .hero { padding: 2.5rem 1.25rem 2rem; }
     header { padding: 1rem 1.25rem; }
     nav a { margin-left: 1rem; font-size: 0.85rem; }
+    .btn-max { margin-left: 0; margin-top: 8px; }
     main { padding: 2rem 1.25rem; }
     .hero-meta { gap: 1.5rem; }
     .btn-outline { margin-left: 0; margin-top: 0.75rem; display: block; }
@@ -439,6 +549,14 @@
       <a href="olympiad.html">Олимпиада</a>
       <a href="regulations.html">Регламент</a>
     </nav>
+    <a href="https://max.ru/join/62E1-z6gCUn6ZFbij1jUcPK4liqGOUd0fpgur9vJI5Q" target="_blank" rel="noopener" class="btn-max">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="22" rx="6" fill="#fff"/>
+        <path d="M6.5 8.5h2.2l1.8 5.2 1.8-5.2h2.2v7h-1.6v-4.6l-1.5 4.6h-1.8l-1.5-4.6v4.6H6.5v-7z" fill="#c8102e"/>
+        <circle cx="17" cy="15.5" r="1.3" fill="#c8102e"/>
+      </svg>
+      Мы в MAX
+    </a>
   </div>
 </header>
 
@@ -549,20 +667,58 @@
     </div>
   </section>
 
+  <!-- АПЕЛЛЯЦИЯ И КОНТАКТЫ -->
+  <section>
+    <h2 class="section-title">Апелляция и связь</h2>
+    <div class="action-grid">
+
+      <!-- Апелляция -->
+      <div class="action-card">
+        <div class="action-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h3>Подать апелляцию</h3>
+        <p>Если вы считаете, что проверка была проведена с ошибкой — заполните форму. Апелляция принимается в течение 30 минут после публикации предварительных результатов.</p>
+        <a href="appeal.html" class="btn">Подать апелляцию →</a>
+      </div>
+
+      <!-- Связаться с организаторами -->
+      <div class="action-card">
+        <div class="action-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h3>Связаться с организаторами</h3>
+        <p>Вопросы по регистрации, участию, результатам или техническим проблемам. Отвечаем в течение 24 часов.</p>
+        <a href="mailto:perviypolet33@mail.ru?subject=Вопрос%20по%20олимпиаде%20«Первый%20Полёт»" class="btn btn-secondary">Написать на почту</a>
+      </div>
+
+    </div>
+  </section>
+
   <!-- СЕРТИФИКАТ -->
   <section>
     <h2 class="section-title">Сертификат</h2>
-        <div class="certificate-section">
-      <img src="certificate.png"
-           alt="Сертификат участника олимпиады «Первый Полёт»"
-           style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+    <div class="certificate-section">
+      <div class="certificate-placeholder">
+        <h3>Первый Полёт</h3>
+        <p>Здесь будет размещён сертификат участника олимпиады по программированию и информационной безопасности.</p>
+        <p style="margin-top:0.75rem; font-size:0.8rem; opacity:0.6;">Место под изображение сертификата</p>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p>© 2025 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
+  <p>© 2026 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
   <p style="margin-top:0.5rem;">
     По вопросам: <a href="mailto:perviypolet33@mail.ru">perviypolet33@mail.ru</a>
   </p>
