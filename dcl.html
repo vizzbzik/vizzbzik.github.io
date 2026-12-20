@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCL – The Game — Первый Полёт</title>
+<style>
+  :root{--black:#1A1A1A;--white:#FFF;--green:#00E676;--gray:#F4F4F4;--gray-dark:#666;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter','Montserrat',Arial,sans-serif;background:var(--white);color:var(--black);line-height:1.6;}
+  header{border-bottom:2px solid var(--black);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:10;gap:20px;}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px;text-decoration:none;color:var(--black);}
+  .logo-dot{width:12px;height:12px;border-radius:50%;background:var(--green);display:inline-block;}
+  .brand-logo{height:40px;width:auto;display:block;}
+  nav a{color:var(--black);text-decoration:none;margin-left:24px;font-size:14px;font-weight:600;border-bottom:2px solid transparent;transition:border-color .2s;}
+  nav a:hover{border-color:var(--green);}
+  nav a.active{border-color:var(--green);}
+
+  /* HERO */
+  .hero{padding:80px 40px 60px;max-width:1100px;margin:0 auto;}
+  .hero h1{font-size:48px;line-height:1.1;font-weight:800;margin-bottom:20px;}
+  .hero h1 span{color:var(--green);}
+  .hero p{font-size:18px;color:var(--gray-dark);max-width:700px;margin-bottom:30px;}
+  .badge{display:inline-block;background:var(--black);color:var(--white);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:20px;}
+  .badge .dot{color:var(--green);}
+
+  .btn{display:inline-block;background:var(--black);color:var(--white);padding:14px 28px;text-decoration:none;font-weight:700;border-radius:4px;border:2px solid var(--black);transition:all .2s;}
+  .btn:hover{background:var(--green);color:var(--black);border-color:var(--green);}
+  .btn-outline{background:transparent;color:var(--black);margin-left:12px;}
+  .btn-outline:hover{background:var(--black);color:var(--white);}
+
+  /* МЕТА-БЛОК */
+  .hero-meta{display:flex;flex-wrap:wrap;gap:40px;margin-top:40px;padding-top:30px;border-top:2px solid var(--black);}
+  .meta-item{flex:1;min-width:120px;}
+  .meta-value{font-size:32px;font-weight:800;color:var(--black);line-height:1.1;}
+  .meta-value span{color:var(--green);}
+  .meta-label{font-size:12px;color:var(--gray-dark);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-top:4px;}
+
+  /* СЕКЦИИ */
+  section{max-width:1100px;margin:0 auto;padding:60px 40px;}
+  section h2{font-size:32px;font-weight:800;margin-bottom:10px;}
+  section h2::after{content:"";display:block;width:60px;height:4px;background:var(--green);margin-top:10px;}
+  section .lead{color:var(--gray-dark);font-size:16px;margin-top:16px;max-width:700px;}
+
+  /* ФОРМАТ */
+  .format-grid{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .format-card{background:var(--gray);border-radius:8px;border-left:4px solid var(--green);padding:24px;}
+  .format-card h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px;}
+  .format-card p{font-size:15px;color:var(--black);}
+  .format-card p strong{color:var(--black);}
+
+  /* ЭТАПЫ */
+  .stages{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .stage{background:var(--black);color:var(--white);border-radius:8px;padding:28px;position:relative;overflow:hidden;}
+  .stage .stage-num{position:absolute;top:14px;right:20px;font-size:48px;font-weight:800;color:var(--green);opacity:0.3;line-height:1;}
+  .stage h3{font-size:18px;font-weight:800;margin-bottom:10px;position:relative;z-index:1;}
+  .stage h3 span{color:var(--green);}
+  .stage p{font-size:14px;color:#CCC;position:relative;z-index:1;}
+  .stage ul{list-style:none;padding:0;margin-top:10px;position:relative;z-index:1;}
+  .stage li{font-size:14px;color:#CCC;padding:4px 0 4px 18px;position:relative;}
+  .stage li::before{content:"→";position:absolute;left:0;color:var(--green);font-weight:700;}
+
+  /* ПРАВИЛА */
+  .rules{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .rules-col{background:var(--gray);border-radius:8px;padding:24px;}
+  .rules-col h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+  .rules-col.allow h3{color:var(--green);}
+  .rules-col.deny h3{color:#D32F2F;}
+  .rules-col ul{list-style:none;padding:0;}
+  .rules-col li{font-size:14px;padding:6px 0 6px 24px;position:relative;color:var(--black);}
+  .rules-col.allow li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+  .rules-col.deny li::before{content:"✕";position:absolute;left:0;color:#D32F2F;font-weight:800;}
+
+  /* ТАБЛИЦА РЕЗУЛЬТАТОВ */
+  .results-wrap{margin-top:40px;overflow-x:auto;border:2px solid var(--black);border-radius:8px;}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px;}
+  thead th{background:var(--black);color:var(--white);text-align:center;padding:12px 10px;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px;white-space:nowrap;}
+  thead th:first-child{text-align:left;}
+  tbody td{padding:12px 10px;border-bottom:1px solid #E0E0E0;text-align:center;}
+  tbody td:first-child{text-align:left;font-weight:700;}
+  tbody tr:nth-child(even) td{background:var(--gray);}
+  tbody tr:last-child td{border-bottom:none;}
+  .best-time{font-weight:800;color:var(--green);}
+  .place-1{color:#FFD700;font-weight:800;}
+  .place-2{color:#C0C0C0;font-weight:800;}
+  .place-3{color:#CD7F32;font-weight:800;}
+
+  /* СЕТКА */
+  .bracket{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .bracket-round{background:var(--gray);border-radius:8px;padding:20px;}
+  .bracket-round h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:14px;text-align:center;}
+  .match{background:var(--white);border:1px solid #DDD;border-radius:6px;padding:12px;margin-bottom:10px;}
+  .match:last-child{margin-bottom:0;}
+  .match .player{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;}
+  .match .player.win{font-weight:800;color:var(--green);}
+  .match .player .time{font-family:'Courier New',monospace;font-size:12px;color:var(--gray-dark);}
+  .match .vs{text-align:center;font-size:10px;color:var(--gray-dark);text-transform:uppercase;letter-spacing:1px;margin:4px 0;}
+
+  /* CTA */
+  .cta{background:var(--black);color:var(--white);padding:60px 40px;text-align:center;max-width:1100px;margin:0 auto 40px;border-radius:8px;}
+  .cta h2{font-size:32px;font-weight:800;margin-bottom:16px;}
+  .cta h2 span{color:var(--green);}
+  .cta p{color:#CCC;font-size:16px;max-width:600px;margin:0 auto 24px;}
+  .cta .btn{background:var(--green);color:var(--black);border-color:var(--green);}
+  .cta .btn:hover{background:var(--white);border-color:var(--white);}
+  .cta .btn-outline{background:transparent;color:var(--white);border-color:var(--white);}
+  .cta .btn-outline:hover{background:var(--white);color:var(--black);border-color:var(--white);}
+
+  footer{border-top:2px solid var(--black);padding:40px;text-align:center;font-size:14px;color:var(--gray-dark);}
+  footer .logo{justify-content:center;margin-bottom:12px;}
+  .footer-logo{height:32px;width:auto;margin:0 auto 10px;display:block;}
+
+  @media(max-width:700px){
+    .rules{grid-template-columns:1fr;}
+  }
+  @media(max-width:600px){
+    .hero h1{font-size:32px;}
+    header{padding:16px 20px;flex-direction:column;gap:12px;}
+    nav a{margin:0 10px;}
+    section{padding:40px 20px;}
+    .cta{padding:40px 20px;}
+    .hero-meta{gap:24px;}
+    .meta-value{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Первый полёт" class="brand-logo" onerror="this.style.display='none'">
+    <span class="logo-dot"></span>ПЕРВЫЙ ПОЛЁТ
+  </a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="contest.html">Соревнование</a>
+    <a href="olympiad.html">Олимпиада</a>
+    <a href="dcl.html" class="active">DCL</a>
+    <a href="regulations.html">Регламент</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge"><span class="dot">●</span> дисциплина соревнования</div>
+  <h1>DCL <span>— The Game</span></h1>
+  <p>Официальный симулятор гонок дронов. Офлайн-формат: три попытки на трассу, лучшее время, выбивание. Побеждает тот, кто летит быстро и стабильно.</p>
+  <a href="#format" class="btn">К формату</a>
+  <a href="#results" class="btn btn-outline">Результаты</a>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-value">3<span>п</span></div>
+      <div class="meta-label">попытки на трассу</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-value">1<span>×</span></div>
+      <div class="meta-label">лучшее время в зачёт</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-value">PC<span>·</span>Steam</div>
+      <div class="meta-label">платформа</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-value">2027<span>г</span></div>
+      <div class="meta-label">сезон</div>
+    </div>
+  </div>
+</div>
+
+<!-- ФОРМАТ -->
+<section id="format">
+  <h2>Формат</h2>
+  <p class="lead">Офлайн-тур, один пилот за компьютером. Все летят одну и ту же трассу в одном и том же режиме полёта.</p>
+
+  <div class="format-grid">
+    <div class="format-card">
+      <h3>Режим</h3>
+      <p>Time Attack (одиночный). В зачёт идёт лучшее время из трёх попыток.</p>
+    </div>
+    <div class="format-card">
+      <h3>Трасса</h3>
+      <p>Одна для всех. Объявляется перед туром. Режим полёта — <strong>Arcade</strong> для новичков или <strong>Acro</strong> для опытных.</p>
+    </div>
+    <div class="format-card">
+      <h3>Попытки</h3>
+      <p>Каждый участник делает <strong>3 вылета</strong>. В зачёт идёт лучший результат.</p>
+    </div>
+    <div class="format-card">
+      <h3>Управление</h3>
+      <p>Клавиатура, геймпад или трансмиттер. Одинаково для всех участников.</p>
+    </div>
+    <div class="format-card">
+      <h3>Выбивание</h3>
+      <p>После квалификации — сетка на выбывание по лучшему времени. Топ-4 или топ-8.</p>
+    </div>
+    <div class="format-card">
+      <h3>Платформа</h3>
+      <p>PC (Steam). Офлайн-режим, интернет не требуется.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ЭТАПЫ -->
+<section id="stages">
+  <h2>Этапы</h2>
+  <p class="lead">Тур состоит из двух частей: квалификация и выбивание.</p>
+
+  <div class="stages">
+    <div class="stage">
+      <div class="stage-num">01</div>
+      <h3>Квалификация <span>· 3 попытки</span></h3>
+      <p>Каждый участник делает три вылета на трассе. В зачёт идёт лучшее время.</p>
+      <ul>
+        <li>Время фиксирует судья</li>
+        <li>Скриншот после каждого вылета</li>
+        <li>Лучшее время — в таблицу</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="stage-num">02</div>
+      <h3>Сетка <span>· выбивание</span></h3>
+      <p>По лучшему времени строится сетка. Топ-4 или топ-8 — в зависимости от числа участников.</p>
+      <ul>
+        <li>Полуфиналы</li>
+        <li>Матч за 3-е место</li>
+        <li>Финал</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ПРАВИЛА -->
+<section id="rules">
+  <h2>Что можно и нельзя</h2>
+
+  <div class="rules">
+    <div class="rules-col allow">
+      <h3>Можно</h3>
+      <ul>
+        <li>Использовать свой трансмиттер или геймпад</li>
+        <li>Делать 3 попытки на трассу</li>
+        <li>Смотреть запись своего вылета</li>
+        <li>Использовать Arcade или Acro — одинаково для всех</li>
+        <li>Брать паузу между попытками</li>
+      </ul>
+    </div>
+    <div class="rules-col deny">
+      <h3>Нельзя</h3>
+      <ul>
+        <li>Менять настройки игры между попытками</li>
+        <li>Использовать макросы и автопилоты</li>
+        <li>Менять трассу или режим полёта</li>
+        <li>Лететь за другого участника</li>
+        <li>Вмешиваться в работу чужого компьютера</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- РЕЗУЛЬТАТЫ -->
+<section id="results">
+  <h2>Результаты</h2>
+  <p class="lead">Квалификация: три попытки, лучшее время. Данные обновляются после тура.</p>
+
+  <div class="results-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID участника</th>
+          <th>Попытка 1</th>
+          <th>Попытка 2</th>
+          <th>Попытка 3</th>
+          <th>Лучшее время</th>
+          <th>Место</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PP-2026-001</td>
+          <td>01:12.500</td>
+          <td>01:08.320</td>
+          <td class="best-time">01:05.110</td>
+          <td class="best-time">01:05.110</td>
+          <td class="place-1">1</td>
+        </tr>
+        <tr>
+          <td>PP-2026-002</td>
+          <td>01:20.100</td>
+          <td class="best-time">01:15.400</td>
+          <td>01:18.900</td>
+          <td class="best-time">01:15.400</td>
+          <td class="place-2">2</td>
+        </tr>
+        <tr>
+          <td>PP-2026-003</td>
+          <td>01:22.300</td>
+          <td>01:19.750</td>
+          <td class="best-time">01:17.200</td>
+          <td class="best-time">01:17.200</td>
+          <td class="place-3">3</td>
+        </tr>
+        <tr>
+          <td>PP-2026-004</td>
+          <td>01:28.900</td>
+          <td>01:25.100</td>
+          <td class="best-time">01:23.400</td>
+          <td class="best-time">01:23.400</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>PP-2026-005</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- СЕТКА -->
+  <h2 style="margin-top:60px;">Сетка выбивания</h2>
+  <p class="lead">Топ-4 после квалификации. Победитель в матче определяется по лучшему времени из трёх попыток.</p>
+
+  <div class="bracket">
+    <div class="bracket-round">
+      <h3>Полуфинал 1</h3>
+      <div class="match">
+        <div class="player win"><span>PP-2026-001</span><span class="time">01:05.110</span></div>
+        <div class="vs">vs</div>
+        <div class="player"><span>PP-2026-004</span><span class="time">01:23.400</span></div>
+      </div>
+    </div>
+    <div class="bracket-round">
+      <h3>Полуфинал 2</h3>
+      <div class="match">
+        <div class="player win"><span>PP-2026-002</span><span class="time">01:15.400</span></div>
+        <div class="vs">vs</div>
+        <div class="player"><span>PP-2026-003</span><span class="time">01:17.200</span></div>
+      </div>
+    </div>
+    <div class="bracket-round">
+      <h3>Финал</h3>
+      <div class="match">
+        <div class="player win"><span>PP-2026-001</span><span class="time">01:04.800</span></div>
+        <div class="vs">vs</div>
+        <div class="player"><span>PP-2026-002</span><span class="time">01:14.900</span></div>
+      </div>
+    </div>
+    <div class="bracket-round">
+      <h3>Матч за 3-е место</h3>
+      <div class="match">
+        <div class="player win"><span>PP-2026-003</span><span class="time">01:16.700</span></div>
+        <div class="vs">vs</div>
+        <div class="player"><span>PP-2026-004</span><span class="time">01:21.300</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Готов <span>лететь?</span></h2>
+  <p>Регистрируйся на соревнование «Первый Полёт», выбирай дисциплину DCL и показывай лучшее время.</p>
+  <a href="contest.html" class="btn">К соревнованию →</a>
+  <a href="olympiad.html" class="btn btn-outline">Олимпиада</a>
+</div>
+
+<footer>
+  <div class="logo"><span class="logo-dot"></span>ПЕРВЫЙ ПОЛЁТ</div>
+  <img src="logo.png" alt="" class="footer-logo" onerror="this.style.display='none'">
+  <p>База знаний по БПЛА · 2026</p>
+  <p style="margin-top:8px;font-size:12px;">Взлёт разрешён.</p>
+</footer>
+
+</body>
+</html>
