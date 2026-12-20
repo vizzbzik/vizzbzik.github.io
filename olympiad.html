@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Олимпиада по программированию и ИБ — Первый Полёт</title>
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #8b0a1f;
+    --black: #0a0a0a;
+    --dark: #141414;
+    --white: #ffffff;
+    --gray: #b8b8b8;
+    --light: #f5f5f5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== ШАПКА ===== */
+  header {
+    background: linear-gradient(135deg, var(--black) 0%, var(--red-dark) 100%);
+    border-bottom: 4px solid var(--red);
+    padding: 1.5rem 2rem;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .logo span {
+    color: var(--red);
+  }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--red); }
+
+  /* ===== ГЕРОЙ ===== */
+  .hero {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200, 16, 46, 0.05) 40px,
+        rgba(200, 16, 46, 0.05) 80px
+      );
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 em {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .meta-item {
+    text-align: center;
+  }
+
+  .meta-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--red);
+  }
+
+  .meta-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    flex: 1;
+  }
+
+  section { margin-bottom: 3.5rem; }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--red);
+    display: inline-block;
+  }
+
+  /* ===== КАРТОЧКИ ЗАДАНИЙ ===== */
+  .tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .task-card {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .task-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--red);
+  }
+
+  .task-num {
+    font-size: 0.75rem;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .task-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .task-env {
+    font-size: 0.8rem;
+    color: var(--gray);
+    margin-bottom: 0.75rem;
+  }
+
+  .task-score {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+  }
+
+  /* ===== ФОРМАТ ===== */
+  .format-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .format-list li {
+    background: var(--dark);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    border-left: 3px solid var(--red);
+    font-size: 0.95rem;
+  }
+
+  .format-list li strong {
+    color: var(--red);
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ===== ПРАВИЛА ===== */
+  .rules-box {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .rules-box ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .rules-box li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .rules-box li:last-child { border-bottom: none; }
+
+  .rules-box li::before {
+    content: '✕';
+    color: var(--red);
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .rules-box li.ok::before {
+    content: '✓';
+    color: #3ddc84;
+  }
+
+  /* ===== РЕГИСТРАЦИЯ ===== */
+  .cta-block {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin: 2rem 0;
+  }
+
+  .cta-block h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-block p {
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--white);
+    color: var(--red);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 1rem 2.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(0,0,0,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    box-shadow: none;
+    margin-left: 0.75rem;
+  }
+
+  .btn-outline:hover {
+    background: var(--white);
+    color: var(--red);
+  }
+
+  /* ===== СЕРТИФИКАТ ===== */
+  .certificate-section {
+    background: var(--dark);
+    border: 2px dashed var(--red);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin: 2rem 0;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .certificate-section::before {
+    content: 'МЕСТО ПОД СЕРТИФИКАТ';
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: var(--red);
+    letter-spacing: 3px;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .certificate-placeholder {
+    border: 3px solid var(--red);
+    border-radius: 8px;
+    padding: 2rem 3rem;
+    background: var(--black);
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .certificate-placeholder h3 {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+
+  .certificate-placeholder p {
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+
+  /* ===== ПОДВАЛ ===== */
+  footer {
+    background: var(--dark);
+    border-top: 2px solid var(--red);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  footer a {
+    color: var(--red);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  /* ===== АДАПТИВ ===== */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.8rem; }
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+    header { padding: 1rem 1.25rem; }
+    nav a { margin-left: 1rem; font-size: 0.85rem; }
+    main { padding: 2rem 1.25rem; }
+    .hero-meta { gap: 1.5rem; }
+    .btn-outline { margin-left: 0; margin-top: 0.75rem; display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Первый<span>Полёт</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="contest.html">Соревнование</a>
+      <a href="olympiad.html">Олимпиада</a>
+      <a href="regulations.html">Регламент</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Программирование и ИБ</div>
+    <h1>Олимпиада<br><em>Первый Полёт</em></h1>
+    <p>Проверь себя в Python, алгоритмах и основах информационной безопасности. Пять заданий, 100 баллов, 120 минут.</p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-value">120</div>
+        <div class="meta-label">минут</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">5</div>
+        <div class="meta-label">заданий</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">100</div>
+        <div class="meta-label">баллов</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">Python + КуМир</div>
+        <div class="meta-label">среды</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- ЗАДАНИЯ -->
+  <section>
+    <h2 class="section-title">Задания</h2>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <div class="task-num">Задание 1</div>
+        <div class="task-name">Сумма цифр</div>
+        <div class="task-env">Python 3 · IDLE</div>
+        <span class="task-score">15 баллов</span>
+      </div>
+      <div class="task-card">
+        <div class="task-num">Задание 2</div>
+        <div class="task-name">Проверка пароля</div>
+        <div class="task-env">Python 3 · IDLE</div>
+        <span class="task-score">20 баллов</span>
+      </div>
+      <div class="task-card">
+        <div class="task-num">Задание 3</div>
+        <div class="task-name">Шифр Цезаря</div>
+        <div class="task-env">Python 3 · IDLE</div>
+        <span class="task-score">20 баллов</span>
+      </div>
+      <div class="task-card">
+        <div class="task-num">Задание 4</div>
+        <div class="task-name">PIN-коды</div>
+        <div class="task-env">Python 3 · IDLE</div>
+        <span class="task-score">20 баллов</span>
+      </div>
+      <div class="task-card">
+        <div class="task-num">Задание 5</div>
+        <div class="task-name">Безопасный коридор</div>
+        <div class="task-env">КуМир · Робот</div>
+        <span class="task-score">25 баллов</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМАТ -->
+  <section>
+    <h2 class="section-title">Формат</h2>
+    <ul class="format-list">
+      <li><strong>Длительность</strong>120 минут, один тур, индивидуально</li>
+      <li><strong>Среда</strong>Windows 10/11, Python 3 (IDLE) и КуМир</li>
+      <li><strong>Проверка</strong>Задания 1, 3, 4 — автоматически. Задание 2 — вручную. Задание 5 — по критериям</li>
+      <li><strong>Результаты</strong>Публикуются по ID участника, без ФИО</li>
+      <li><strong>Апелляции</strong>В течение 30 минут после публикации предварительных результатов</li>
+      <li><strong>Награды</strong>Победители и призёры получают грамоты и сертификаты</li>
+    </ul>
+  </section>
+
+  <!-- ПРАВИЛА -->
+  <section>
+    <h2 class="section-title">Что можно и нельзя</h2>
+    <div class="rules-box">
+      <ul>
+        <li>Пользоваться интернетом и внешними носителями</li>
+        <li>Общаться с другими участниками во время тура</li>
+        <li>Использовать готовые решения и сервисы ИИ</li>
+        <li>Вмешиваться в работу тестирующей системы и КуМир</li>
+        <li>Менять настройки компьютера без разрешения</li>
+        <li class="ok">Работать только за своим компьютером</li>
+        <li class="ok">Сохранять файлы в указанную папку</li>
+        <li class="ok">Отправлять решения несколько раз — засчитывается лучший результат</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- РЕГИСТРАЦИЯ -->
+  <section>
+    <div class="cta-block">
+      <h2>Участвовать</h2>
+      <p>Заполни форму регистрации. После подтверждения ты получишь ID участника и инструкцию.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScaUN-8HI5cewSxutSM6qEJ2TYRe2Q3t0-aiCyTfLioHMWOcA/viewform?usp=header"
+         target="_blank" rel="noopener" class="btn">Зарегистрироваться</a>
+      <a href="regulations.html" class="btn btn-outline">Регламент</a>
+    </div>
+  </section>
+
+  <!-- СЕРТИФИКАТ -->
+  <section>
+    <h2 class="section-title">Сертификат</h2>
+        <div class="certificate-section">
+      <img src="certificate.png"
+           alt="Сертификат участника олимпиады «Первый Полёт»"
+           style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
+  <p style="margin-top:0.5rem;">
+    По вопросам: <a href="mailto:perviypolet33@mail.ru">perviypolet33@mail.ru</a>
+  </p>
+</footer>
+
+</body>
+</html>
