@@ -3,171 +3,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Регламент соревнования — Первый полёт</title>
+<title>Регламент олимпиады — Первый Полёт</title>
 <style>
-  :root{--black:#1A1A1A;--white:#FFF;--green:#00E676;--gray:#F4F4F4;--gray-dark:#666;}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Inter','Montserrat',Arial,sans-serif;background:var(--white);color:var(--black);line-height:1.7;}
-  header{border-bottom:2px solid var(--black);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:10;gap:20px;}
-  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:1px;text-decoration:none;color:var(--black);}
-  .logo-dot{width:12px;height:12px;border-radius:50%;background:var(--green);display:inline-block;}
-  .brand-logo{height:40px;width:auto;display:block;}
-  nav a{color:var(--black);text-decoration:none;margin-left:24px;font-size:14px;font-weight:600;}
-  nav a:hover{color:var(--green);}
-  .back{display:inline-block;margin:30px 40px 0;color:var(--gray-dark);text-decoration:none;font-size:14px;font-weight:600;}
-  .back:hover{color:var(--green);}
-  article{max-width:800px;margin:20px auto 60px;padding:0 40px;}
-  .tag{display:inline-block;font-size:12px;background:var(--black);color:var(--green);padding:4px 12px;border-radius:12px;font-weight:700;margin-bottom:16px;}
-  article h1{font-size:40px;line-height:1.15;font-weight:800;margin-bottom:20px;}
-  article h1::after{content:"";display:block;width:60px;height:4px;background:var(--green);margin-top:16px;}
-  article h2{font-size:26px;font-weight:800;margin:36px 0 12px;}
-  article h3{font-size:20px;font-weight:700;margin:24px 0 10px;}
-  article p{margin-bottom:14px;font-size:17px;}
-  article ul,article ol{margin:0 0 16px 24px;}
-  article li{margin-bottom:8px;font-size:17px;}
-  article code{background:var(--gray);padding:2px 6px;border-radius:4px;font-size:15px;}
-  article blockquote{border-left:4px solid var(--green);padding:10px 18px;background:var(--gray);margin:16px 0;font-style:italic;}
-  .note{border:2px solid var(--black);padding:16px 20px;border-radius:6px;margin:20px 0;background:var(--white);}
-  .note strong{color:var(--green);}
-  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;}
-  th,td{border:1px solid #DDD;padding:10px 12px;text-align:left;}
-  th{background:var(--black);color:var(--white);font-weight:700;}
-  tr:nth-child(even){background:var(--gray);}
-  .btn{display:inline-block;background:var(--black);color:var(--white);padding:14px 28px;text-decoration:none;font-weight:700;border-radius:4px;border:2px solid var(--black);transition:all .2s;margin-top:10px;}
-  .btn:hover{background:var(--green);color:var(--black);border-color:var(--green);}
-  .btn-green{background:var(--green);color:var(--black);border-color:var(--green);}
-  .btn-green:hover{background:var(--black);color:var(--white);border-color:var(--black);}
-  .register{background:var(--black);color:var(--white);padding:28px;border-radius:8px;margin:24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
-  .register h3{font-size:20px;font-weight:800;margin:0 0 4px;color:var(--white);}
-  .register p{margin:0;color:#CCC;font-size:15px;}
-  .register .btn-green{margin-top:0;}
-  footer{border-top:2px solid var(--black);padding:40px;text-align:center;font-size:14px;color:var(--gray-dark);}
-  footer .logo{justify-content:center;margin-bottom:12px;}
-  .footer-logo{height:32px;width:auto;margin:0 auto 10px;display:block;}
-  @media(max-width:600px){article h1{font-size:28px;}header{padding:16px 20px;flex-direction:column;gap:12px;}nav a{margin:0 10px;}article{padding:0 20px;}table{font-size:13px;}th,td{padding:6px 8px;}.register{padding:20px;}}
+  :root {
+    --red: #c8102e;
+    --red-dark: #8b0a1f;
+    --black: #0a0a0a;
+    --dark: #141414;
+    --white: #ffffff;
+    --gray: #b8b8b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--black) 0%, var(--red-dark) 100%);
+    border-bottom: 4px solid var(--red);
+    padding: 1.5rem 2rem;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--red); }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--red); }
+
+  .page-title {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .page-title .tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .page-title h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .page-title p {
+    color: var(--gray);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    flex: 1;
+  }
+
+  .toc {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .toc h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  .toc ol {
+    padding-left: 1.25rem;
+  }
+
+  .toc li {
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+  }
+
+  .toc a {
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .toc a:hover { color: var(--white); }
+
+  section {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 90px;
+  }
+
+  section h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--red);
+    display: inline-block;
+  }
+
+  section h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--red);
+    margin: 1.25rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  section p {
+    color: #e0e0e0;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  section ul, section ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+  }
+
+  section li {
+    margin-bottom: 0.4rem;
+  }
+
+  section li strong {
+    color: var(--white);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  table th {
+    background: var(--red);
+    color: var(--white);
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+
+  table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #2a2a2a;
+    color: #e0e0e0;
+  }
+
+  table tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  table tr:last-child td {
+    border-bottom: 2px solid var(--red);
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .note {
+    background: rgba(200, 16, 46, 0.08);
+    border-left: 3px solid var(--red);
+    padding: 0.9rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .note strong { color: var(--red); }
+
+  .btn-back {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform 0.15s, background 0.15s;
+    margin-top: 1rem;
+  }
+
+  .btn-back:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+  }
+
+  footer {
+    background: var(--dark);
+    border-top: 2px solid var(--red);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  footer a {
+    color: var(--red);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem 1.25rem; }
+    nav a { margin-left: 1rem; font-size: 0.85rem; }
+    .page-title h1 { font-size: 1.6rem; }
+    main { padding: 2rem 1.25rem; }
+    table { font-size: 0.8rem; }
+    table th, table td { padding: 0.5rem 0.6rem; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="index.html" class="logo">
-    <img src="logo.png" alt="Первый полёт" class="brand-logo" onerror="this.style.display='none'">
-    <span class="logo-dot"></span>ПЕРВЫЙ ПОЛЁТ
-  </a>
-  <nav><a href="index.html">Главная</a><a href="index.html#articles">Статьи</a><a href="contest.html">Соревнование</a></nav>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Первый<span>Полёт</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="olympiad.html">Олимпиада</a>
+      <a href="regulations.html">Регламент</a>
+    </nav>
+  </div>
 </header>
 
-<a href="contest.html" class="back">← К соревнованию</a>
+<div class="page-title">
+  <div class="tag">Документ</div>
+  <h1>Регламент олимпиады</h1>
+  <p>по программированию и информационной безопасности · «Первый Полёт»</p>
+</div>
 
-<article>
-  <span class="tag">РЕГЛАМЕНТ</span>
-  <h1>Как проходит соревнование и как оценивают</h1>
+<main>
 
-  <p>Этот регламент — для участников и экспертов. Здесь всё, что нужно знать до регистрации: этапы, формат, критерии, состав экспертов и порядок апелляции.</p>
-
-  <div class="register">
-    <div>
-      <h3>Готовы участвовать?</h3>
-      <p>Регистрация открыта до 30 ноября.</p>
-    </div>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfx-p9Al-r-xyfk-CNClhVg_i23q6ph8-rVZd76jj0jbfrIQw/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-green">Зарегистрироваться →</a>
+  <div class="toc">
+    <h3>Содержание</h3>
+    <ol>
+      <li><a href="#general">Общие положения</a></li>
+      <li><a href="#goals">Цели и задачи</a></li>
+      <li><a href="#format">Формат и время проведения</a></li>
+      <li><a href="#tech">Технические требования</a></li>
+      <li><a href="#tasks">Задания и распределение баллов</a></li>
+      <li><a href="#rules">Правила выполнения</a></li>
+      <li><a href="#checking">Проверка и оценивание</a></li>
+      <li><a href="#appeal">Апелляция</a></li>
+      <li><a href="#results">Подведение итогов</a></li>
+    </ol>
   </div>
 
-  <h2>1. Кто участвует</h2>
-  <ul>
-    <li>Обучающиеся организации «Первый полёт» и кружка БАС.</li>
-    <li>Индивидуально или командой (2–3 человека).</li>
-    <li>Участие добровольное. Заявка — через форму регистрации.</li>
-  </ul>
+  <!-- 1 -->
+  <section id="general">
+    <h2>1. Общие положения</h2>
+    <p>1.1. Олимпиада по программированию и информационной безопасности проводится в один тур, индивидуально.</p>
+    <p>1.2. Участники выполняют задания 1–4 на языке программирования <strong>Python 3</strong> в среде <strong>IDLE</strong> на операционной системе <strong>Windows 10/11</strong>, а задание 5 — в среде <strong>КуМир</strong> с исполнителем <strong>Робот</strong>.</p>
+    <p>1.3. Олимпиада направлена на проверку навыков алгоритмического мышления, программирования и базовых представлений об информационной безопасности.</p>
+    <p>1.4. Решения заданий 1, 3 и 4 отправляются в тестирующую систему и проверяются автоматически. Задание 2 проверяется вручную. Задание 5 выполняется в КуМир и проверяется по конечному расположению закрашенных клеток.</p>
+    <p>1.5. Участник обязан соблюдать настоящий регламент.</p>
+  </section>
 
-  <h2>2. Этапы соревнования</h2>
-  <table>
-    <tr><th>Этап</th><th>Что происходит</th><th>Срок</th></tr>
-    <tr><td>1. Регистрация</td><td>Заполнение формы, выбор задачи</td><td>до 30 ноября</td></tr>
-    <tr><td>2. Разработка</td><td>Участники делают 3D-модель приспособления для мягкой посадки дрона</td><td>ноябрь</td></tr>
-    <tr><td>3. Сдача работы</td><td>Модель (.STL/.OBJ/.STEP) + описание на 1 страницу</td><td>до 30 ноября</td></tr>
-    <tr><td>4. Защита</td><td>3–5 минут на участника/команду: идея, решение, демонстрация</td><td>декабрь</td></tr>
-    <tr><td>5. Результаты</td><td>Объявление победителей, награждение</td><td>декабрь</td></tr>
-  </table>
+  <!-- 2 -->
+  <section id="goals">
+    <h2>2. Цели и задачи</h2>
+    <p>2.1. Развитие интереса к программированию и информационной безопасности.</p>
+    <p>2.2. Проверка умения составлять простые алгоритмы и реализовывать их на Python.</p>
+    <p>2.3. Формирование навыков безопасной работы с паролями, PIN-кодами и шифрованием.</p>
+    <p>2.4. Проверка умения работать с исполнителем Робот в среде КуМир.</p>
+    <p>2.5. Выявление участников, показавших лучшие результаты.</p>
+  </section>
 
-  <h2>3. Что сдавать</h2>
-  <ul>
-    <li><strong>Файл модели</strong> — .STL / .OBJ / .STEP (в зависимости от редактора).</li>
-    <li><strong>Описание</strong> — 1 страница: идея, принцип амортизации, предполагаемый материал, как проверить.</li>
-    <li><strong>Защита</strong> — 3–5 минут: что сделали, почему так, как работает.</li>
-  </ul>
-  <div class="note"><strong>Важно:</strong> модель должна быть оригинальной. При использовании чужих элементов — указать источник.</div>
+  <!-- 3 -->
+  <section id="format">
+    <h2>3. Формат и время проведения</h2>
+    <p>3.1. Продолжительность олимпиады — <strong>120 минут</strong>.</p>
+    <p>3.2. Задания выдаются в начале тура одновременно всем участникам.</p>
+    <p>3.3. Участник может сдавать решения заданий 1, 3 и 4 в тестирующую систему несколько раз. Засчитывается лучший результат по каждому заданию.</p>
+    <p>3.4. Задание 5 выполняется в КуМир и сохраняется в указанную организаторами папку.</p>
+    <p>3.5. По истечении времени доступ к отправке решений закрывается.</p>
+  </section>
 
-  <h2>4. Как оценивают</h2>
-  <p>Оценка — по 100-балльной шкале, по пяти критериям:</p>
-  <table>
-    <tr><th>Критерий</th><th>Макс. балл</th><th>Что оценивается</th></tr>
-    <tr><td>Соответствие заданию</td><td>20</td><td>Решает ли модель задачу мягкой и удобной посадки</td></tr>
-    <tr><td>Инженерное решение</td><td>25</td><td>Продуманность, амортизация, устойчивость, центровка</td></tr>
-    <tr><td>Качество 3D-модели</td><td>20</td><td>Геометрия, целостность, технологичность</td></tr>
-    <tr><td>Применимость для БПЛА</td><td>15</td><td>Подходит для whoop-класса, реально напечатать</td></tr>
-    <tr><td>Защита проекта</td><td>20</td><td>Ясность, обоснование, ответы на вопросы</td></tr>
-    <tr><th>Итого</th><th>100</th><th></th></tr>
-  </table>
+  <!-- 4 -->
+  <section id="tech">
+    <h2>4. Технические требования</h2>
+    <p>4.1. Задания 1–4 выполняются на языке <strong>Python 3</strong>.</p>
+    <p>4.2. Рабочее место участника оснащается операционной системой <strong>Windows 10/11</strong> и средой разработки <strong>IDLE</strong>, входящей в стандартную поставку Python.</p>
+    <p>4.3. Задание 5 выполняется в среде <strong>КуМир</strong> с исполнителем <strong>Робот</strong>.</p>
+    <p>4.4. В заданиях 1–4 ввод данных осуществляется из стандартного потока ввода, вывод — в стандартный поток вывода.</p>
+    <p>4.5. В заданиях 1–4 разрешено использовать стандартную библиотеку Python.</p>
+    <p>4.6. Решение не должно содержать вывод пояснений, отладочной информации и лишних строк.</p>
+    <p>4.7. Формат входных и выходных данных должен строго соответствовать условию задания.</p>
+    <p>4.8. Участник сохраняет файлы решений в указанную организаторами папку и отправляет их в тестирующую систему через интерфейс, предусмотренный организаторами.</p>
+    <p>4.9. Для задания 5 проверяется конечное расположение закрашенных клеток. Робот должен закончить работу в любой клетке коридора, если в условии не указано иное.</p>
+  </section>
 
-  <h3>Перевод в оценку</h3>
-  <table>
-    <tr><th>Баллы</th><th>Оценка</th></tr>
-    <tr><td>90–100</td><td>Отлично (5)</td></tr>
-    <tr><td>75–89</td><td>Хорошо (4)</td></tr>
-    <tr><td>60–74</td><td>Удовлетворительно (3)</td></tr>
-    <tr><td>0–59</td><td>Не сдано (2)</td></tr>
-  </table>
+  <!-- 5 -->
+  <section id="tasks">
+    <h2>5. Задания и распределение баллов</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Задание</th>
+          <th>Среда</th>
+          <th>Баллы</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Сумма цифр</td><td>Python 3, IDLE</td><td>15</td></tr>
+        <tr><td>2</td><td>Проверка пароля</td><td>Python 3, IDLE</td><td>20</td></tr>
+        <tr><td>3</td><td>Шифр Цезаря</td><td>Python 3, IDLE</td><td>20</td></tr>
+        <tr><td>4</td><td>PIN-коды</td><td>Python 3, IDLE</td><td>20</td></tr>
+        <tr><td>5</td><td>Безопасный коридор</td><td>КуМир, Робот</td><td>25</td></tr>
+        <tr><td colspan="3">Итого</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <p>5.1. Каждое задание оценивается автоматической проверяющей системой или жюри в соответствии с условием.</p>
+    <p>5.2. Баллы начисляются за прохождение тестов и/или за корректное выполнение задания.</p>
+    <p>5.3. Максимальная сумма баллов — <strong>100</strong>.</p>
+    <p>5.4. Победители и призёры определяются по наибольшей сумме набранных баллов.</p>
+  </section>
 
-  <h2>5. Кто оценивает (эксперты)</h2>
-  <p>Оценивание производит <strong>экспертная комиссия</strong> в составе:</p>
-  <ul>
-    <li><strong>Специалист (организатор)</strong> — руководитель «Первого полёта», ведёт этапы и оценку.</li>
-    <li><strong>Консультант по 3D-моделированию</strong> (при наличии) — помогает участникам, но не влияет на оценку.</li>
-    <li><strong>Руководитель кружка БАС</strong> — согласует результаты, подписывает ведомость.</li>
-  </ul>
-  <div class="note"><strong>Прозрачность:</strong> критерии известны заранее, баллы фиксируются в ведомости, результат объявляется после защиты.</div>
+  <!-- 6 -->
+  <section id="rules">
+    <h2>6. Правила выполнения</h2>
+    <p>6.1. Запрещается:</p>
+    <ul>
+      <li>использовать интернет и внешние носители информации;</li>
+      <li>общаться с другими участниками во время тура;</li>
+      <li>использовать готовые решения, подсказки и сервисы искусственного интеллекта;</li>
+      <li>вмешиваться в работу тестирующей системы, среды КуМир и рабочих мест;</li>
+      <li>изменять настройки рабочих мест без разрешения организаторов.</li>
+    </ul>
+    <p>6.2. При возникновении технической неисправности участник должен немедленно сообщить организаторам.</p>
+    <p>6.3. В случае технической неисправности по решению жюри время выполнения может быть продлено.</p>
+    <p>6.4. Участник несёт ответственность за сохранение своих файлов в указанной папке.</p>
 
-  <h2>6. Апелляция</h2>
-  <ul>
-    <li>Участник вправе подать апелляцию <strong>в день объявления результата</strong>.</li>
-    <li>Апелляция рассматривается комиссией в тот же день.</li>
-    <li>Решение оформляется апелляционным листом и прикладывается к ведомости.</li>
-    <li>Возможные решения: оставить балл, изменить балл, назначить повторную защиту.</li>
-  </ul>
-
-  <h2>7. Награждение</h2>
-  <ul>
-    <li>Все участники, сдавшие работу и прошедшие защиту, — <strong>сертификат</strong>.</li>
-    <li>Победители (1–3 места) — <strong>дипломы</strong> конкурса «Первый полёт».</li>
-    <li>Лучшие модели рекомендуются к <strong>печати и внедрению</strong> в кружке.</li>
-  </ul>
-
-  <h2>8. Частые вопросы</h2>
-  <h3>Можно ли участвовать командой?</h3>
-  <p>Да, 2–3 человека. Оценивается команда, вклад фиксируется по желанию.</p>
-  <h3>Обязательно ли печатать модель?</h3>
-  <p>Нет. 3D-печать — отдельный этап. В рамках соревнования оценивается модель и защита. Лучшие модели печатаются для кружка.</p>
-  <h3>Что если не успеваю до 30 ноября?</h3>
-  <p>Свяжитесь с руководителем «Первого полёта» заранее — возможность продления обсуждается индивидуально.</p>
-  <h3>Можно ли использовать готовые элементы?</h3>
-  <p>Да, но с указанием источника. Модель должна быть оригинальной.</p>
-
-  <div class="register">
-    <div>
-      <h3>Остались вопросы?</h3>
-      <p>Напишите руководителю «Первого полёта» — ответим.</p>
+    <div class="note">
+      <strong>Важно.</strong> Нарушения фиксируются в листе фиксации нарушений. Первое нарушение — предупреждение. Повторное или грубое нарушение — удаление с тура и аннулирование результатов. Решение принимает жюри.
     </div>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfx-p9Al-r-xyfk-CNClhVg_i23q6ph8-rVZd76jj0jbfrIQw/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-green">Зарегистрироваться →</a>
-  </div>
+  </section>
 
-  <a href="contest.html" class="btn">← К соревнованию</a>
-</article>
+  <!-- 7 -->
+  <section id="checking">
+    <h2>7. Проверка и оценивание</h2>
+    <p>7.1. Проверка решений заданий 1, 3 и 4 проводится автоматически после окончания тура.</p>
+    <p>7.2. Задание 2 проверяется вручную по условию задачи.</p>
+    <p>7.3. Задание 5 проверяется по конечному расположению закрашенных клеток в соответствии с условием.</p>
+    <p>7.4. Жюри проверяет корректность тестов и подводит итоги.</p>
+    <p>7.5. Предварительные результаты публикуются после завершения проверки.</p>
+    <p>7.6. При равенстве баллов преимущество получает участник, чьё последнее принятое решение было отправлено раньше.</p>
+    <p>7.7. Результаты олимпиады оформляются протоколом жюри.</p>
+
+    <h3>Критерии оценивания задания 5</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Критерий</th>
+          <th>Баллы</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Точность раскраски: закрашены ровно клетки 1, 3, 5, 7</td><td>15</td></tr>
+        <tr><td>Одна ошибка (пропуск или лишняя клетка)</td><td>10</td></tr>
+        <tr><td>Две ошибки</td><td>5</td></tr>
+        <tr><td>Три и более ошибок</td><td>0</td></tr>
+        <tr><td>Корректность выполнения алгоритма</td><td>5</td></tr>
+        <tr><td>Структура алгоритма (цикл, нет лишних команд)</td><td>5</td></tr>
+        <tr><td>Итого</td><td>25</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8 -->
+  <section id="appeal">
+    <h2>8. Апелляция</h2>
+    <p>8.1. Участник может подать апелляцию в течение <strong>30 минут</strong> после публикации предварительных результатов.</p>
+    <p>8.2. Апелляция подаётся организаторам в письменной форме.</p>
+    <p>8.3. Апелляция рассматривает только возможные ошибки проверки.</p>
+    <p>8.4. Решение жюри по апелляции является окончательным.</p>
+  </section>
+
+  <!-- 9 -->
+  <section id="results">
+    <h2>9. Подведение итогов</h2>
+    <p>9.1. Итоги олимпиады оформляются протоколом жюри.</p>
+    <p>9.2. Победители и призёры награждаются в соответствии с решением организаторов.</p>
+    <p>9.3. Результаты олимпиады публикуются после завершения апелляционного периода.</p>
+    <p>9.4. Публикация результатов проходит по ID участника, без указания ФИО.</p>
+  </section>
+
+  <a href="olympiad.html" class="btn-back">← К странице олимпиады</a>
+
+</main>
 
 <footer>
-  <div class="logo"><span class="logo-dot"></span>ПЕРВЫЙ ПОЛЁТ</div>
-  <img src="logo.png" alt="" class="footer-logo" onerror="this.style.display='none'">
-  <p>База знаний по БПЛА · 2026</p>
+  <p>© 2025 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
+  <p style="margin-top:0.5rem;">
+    По вопросам: <a href="mailto:perviypolet33@mail.ru">perviypolet33@mail.ru</a>
+  </p>
 </footer>
 
 </body>
