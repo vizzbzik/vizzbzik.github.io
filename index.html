@@ -31,6 +31,9 @@
   .announce p{color:#CCC;font-size:15px;max-width:600px;}
   .announce .btn{background:var(--green);color:var(--black);border-color:var(--green);}
   .announce .btn:hover{background:var(--white);border-color:var(--white);}
+  .announce.red h2 span{color:#FF5252;}
+  .announce.red .btn{background:#FF5252;border-color:#FF5252;}
+  .announce.red .btn:hover{background:var(--white);border-color:var(--white);}
   section{max-width:1100px;margin:0 auto;padding:60px 40px;}
   section h2{font-size:32px;font-weight:800;margin-bottom:10px;}
   section h2::after{content:"";display:block;width:60px;height:4px;background:var(--green);margin-top:10px;}
@@ -59,7 +62,8 @@
   </a>
   <nav>
     <a href="index.html#articles">Статьи</a>
-    <a href="contest.html">Соревнование</a>
+    <a href="olympiad.html">Олимпиада</a>
+    <a href="regulations.html">Регламент</a>
     <a href="index.html#sponsors">Партнёры</a>
   </nav>
 </header>
@@ -69,16 +73,16 @@
   <h1>Первый полёт <span>начинается здесь</span></h1>
   <p>Документация, гайды и разборы по пультам и дронам — по-человечески, без лишней теории.</p>
   <a href="#articles" class="btn">К статьям</a>
-  <a href="contest.html" class="btn btn-outline">Соревнование в декабре</a>
+  <a href="olympiad.html" class="btn btn-outline">Олимпиада</a>
 </div>
 
-<!-- АНОНС СОРЕВНОВАНИЯ -->
-<div class="announce">
+<!-- АНОНС: ОЛИМПИАДА ПО ПРОГРАММИРОВАНИЮ -->
+<div class="announce red">
   <div>
-    <h2>Декабрь: <span>3D-моделирование и 3D-печать</span></h2>
-    <p>Конкурс «Первый полёт» объявляет зимний модуль — инженерный вызов. Задача: приспособление для мягкой и удобной посадки дрона. Приём работ — до конца ноября.</p>
+    <h2>Олимпиада: <span>программирование и ИБ</span></h2>
+    <p>Python 3, IDLE, КуМир и Робот. Пять заданий, 100 баллов, 120 минут. Проверь алгоритмическое мышление и основы информационной безопасности.</p>
   </div>
-  <a href="contest.html" class="btn">Подробнее →</a>
+  <a href="olympiad.html" class="btn">Подробнее →</a>
 </div>
 
 <div class="announce">
@@ -89,17 +93,14 @@
   <a href="uncrashed.html" class="btn">Подробнее →</a>
 </div>
 
-<!-- СТАТЬИ (только реальные) -->
+<!-- СТАТЬИ -->
 <section id="articles">
   <h2>Статьи</h2>
   <div class="article-list">
     <div class="article-item"><a href="tx12.html">Radiomaster TX12: настройка для Meteor 75 PRO</a><span class="tag">Аппаратура</span></div>
     <div class="article-item"><a href="pults.html">Другие пульты: что выбрать для whoop-класса</a><span class="tag">Аппаратура</span></div>
-    <div class="article-item"><a href="regulations.html">Инженерный вызов</a><span class="tag">Соревнования</span></div>
   </div>
 </section>
-
-
 
 <footer>
   <div class="logo"><span class="logo-dot"></span>ПЕРВЫЙ ПОЛЁТ</div>
