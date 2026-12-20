@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Предварительные результаты — Первый Полёт</title>
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #8b0a1f;
+    --black: #0a0a0a;
+    --dark: #141414;
+    --white: #ffffff;
+    --gray: #b8b8b8;
+    --green: #00E676;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--black) 0%, var(--red-dark) 100%);
+    border-bottom: 4px solid var(--red);
+    padding: 1.5rem 2rem;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--red); }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--red); }
+
+  .page-title {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .page-title .tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .page-title h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .page-title p {
+    color: var(--gray);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    flex: 1;
+    width: 100%;
+  }
+
+  /* ПРЕДУПРЕЖДЕНИЕ */
+  .warning {
+    background: rgba(200, 16, 46, 0.1);
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .warning-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+
+  .warning h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    color: var(--red);
+  }
+
+  .warning p {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    margin-bottom: 0.5rem;
+  }
+
+  .warning p:last-child { margin-bottom: 0; }
+
+  .warning strong { color: var(--white); }
+
+  /* МЕТА-ИНФО */
+  .meta-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--dark);
+    border-radius: 8px;
+    border-left: 4px solid var(--red);
+    font-size: 0.9rem;
+  }
+
+  .meta-info div { color: var(--gray); }
+
+  .meta-info strong {
+    color: var(--white);
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ТАБЛИЦА */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    margin-bottom: 2rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 720px;
+  }
+
+  thead th {
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+    padding: 0.9rem 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  thead th:first-child { text-align: left; }
+
+  tbody td {
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid #2a2a2a;
+    text-align: center;
+    color: #e0e0e0;
+  }
+
+  tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  tbody tr:hover td {
+    background: rgba(200, 16, 46, 0.08);
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  .score-cell { font-weight: 700; color: var(--white); }
+  .score-zero { color: #666; }
+  .score-full { color: var(--green); }
+
+  .total-cell {
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--red);
+    background: rgba(200, 16, 46, 0.08) !important;
+  }
+
+  .place-cell {
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--white);
+  }
+
+  .place-1 { color: #FFD700; }
+  .place-2 { color: #C0C0C0; }
+  .place-3 { color: #CD7F32; }
+
+  /* ЛЕГЕНДА */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--dark);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+  .legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ===== НОВОСТНОЙ БЛОК ===== */
+  .news-section {
+    margin-bottom: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 2px solid var(--red);
+  }
+
+  .news-section .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--red);
+    display: inline-block;
+  }
+
+  .news-lead {
+    color: var(--gray);
+    font-size: 1rem;
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+
+  /* Таймлайн */
+  .timeline {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), #2a2a2a);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 1.75rem;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 3px solid var(--black);
+    box-shadow: 0 0 0 2px var(--red);
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--white);
+  }
+
+  .timeline-desc {
+    font-size: 0.92rem;
+    color: var(--gray);
+    max-width: 700px;
+  }
+
+  /* Галерея */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+    background: var(--dark);
+    aspect-ratio: 4 / 3;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--red);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #555;
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 1rem;
+    border: 2px dashed #2a2a2a;
+    border-radius: 10px;
+  }
+
+  .gallery-placeholder svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--red);
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.6;
+  }
+
+  .gallery-item .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 0.75rem 0.9rem 0.6rem;
+    font-size: 0.78rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* Статистика */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-top: 3px solid var(--red);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray);
+    font-weight: 600;
+  }
+
+  /* КНОПКА АПЕЛЛЯЦИИ */
+  .appeal-cta {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .appeal-cta h2 {
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+
+  .appeal-cta p {
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--white);
+    color: var(--red);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(0,0,0,0.4);
+  }
+
+  .btn-back {
+    display: inline-block;
+    background: transparent;
+    color: var(--gray);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+  }
+  .btn-back:hover { color: var(--white); }
+
+  footer {
+    background: var(--dark);
+    border-top: 2px solid var(--red);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  footer a { color: var(--red); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem 1.25rem; }
+    nav a { margin-left: 1rem; font-size: 0.85rem; }
+    .page-title h1 { font-size: 1.5rem; }
+    main { padding: 2rem 1.25rem; }
+    .warning { flex-direction: column; padding: 1.25rem; }
+    table { font-size: 0.8rem; }
+    thead th { padding: 0.7rem 0.5rem; font-size: 0.65rem; }
+    tbody td { padding: 0.65rem 0.5rem; }
+    .timeline { padding-left: 1.5rem; }
+    .timeline-item::before { left: -1.5rem; width: 12px; height: 12px; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat-value { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Первый<span>Полёт</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="olympiad.html">Олимпиада</a>
+      <a href="regulations.html">Регламент</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-title">
+  <div class="tag">Результаты</div>
+  <h1>Предварительные результаты</h1>
+  <p>Олимпиада по программированию и информационной безопасности · «Первый Полёт»</p>
+</div>
+
+<main>
+
+  <a href="olympiad.html" class="btn-back">← К странице олимпиады</a>
+
+  <!-- ПРЕДУПРЕЖДЕНИЕ -->
+  <div class="warning">
+    <div class="warning-icon">!</div>
+    <div>
+      <h3>Результаты предварительные</h3>
+      <p>Это <strong>предварительные результаты</strong>. Они могут быть изменены после рассмотрения апелляций.</p>
+      <p>Апелляции принимаются в течение <strong>1 дня</strong> после публикации этих результатов. Окончательные результаты будут опубликованы после завершения апелляционного периода.</p>
+    </div>
+  </div>
+
+  <!-- МЕТА -->
+  <div class="meta-info">
+    <div>
+      <strong>Дата публикации</strong>
+      30.12 22:00
+    </div>
+    <div>
+      <strong>Срок подачи апелляций</strong>
+      30.12 22:00 - 31.12 22:00
+    </div>
+    <div>
+      <strong>Количество участников</strong>
+      Пока скрыто
+    </div>
+    <div>
+      <strong>Максимум баллов</strong>
+      100
+    </div>
+  </div>
+
+  <!--
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID участника</th>
+          <th>З1<br>15</th>
+          <th>З2<br>20</th>
+          <th>З3<br>20</th>
+          <th>З4<br>20</th>
+          <th>З5<br>25</th>
+          <th>Сумма</th>
+          <th>Место</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td>PP-2026-001</td>
+          <td class="score-cell score-full">15</td>
+          <td class="score-cell score-full">20</td>
+          <td class="score-cell score-full">20</td>
+          <td class="score-cell score-full">20</td>
+          <td class="score-cell score-full">25</td>
+          <td class="total-cell">100</td>
+          <td class="place-cell place-1">1</td>
+        </tr>
+        <tr>
+          <td>PP-2026-002</td>
+          <td class="score-cell">13</td>
+          <td class="score-cell">18</td>
+          <td class="score-cell">20</td>
+          <td class="score-cell">20</td>
+          <td class="score-cell">20</td>
+          <td class="total-cell">91</td>
+          <td class="place-cell place-2">2</td>
+        </tr>
+        <tr>
+          <td>PP-2026-003</td>
+          <td class="score-cell">15</td>
+          <td class="score-cell">15</td>
+          <td class="score-cell">18</td>
+          <td class="score-cell">15</td>
+          <td class="score-cell">15</td>
+          <td class="total-cell">78</td>
+          <td class="place-cell place-3">3</td>
+        </tr>
+        <tr>
+          <td>PP-2026-004</td>
+          <td class="score-cell">10</td>
+          <td class="score-cell">12</td>
+          <td class="score-cell">15</td>
+          <td class="score-cell">10</td>
+          <td class="score-cell score-zero">0</td>
+          <td class="total-cell">47</td>
+          <td class="place-cell">4</td>
+        </tr>
+        <tr>
+          <td>PP-2026-005</td>
+          <td class="score-cell score-zero">0</td>
+          <td class="score-cell score-zero">0</td>
+          <td class="score-cell score-zero">0</td>
+          <td class="score-cell score-zero">0</td>
+          <td class="score-cell score-zero">0</td>
+          <td class="total-cell">0</td>
+          <td class="place-cell">—</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="legend">
+    <span><span class="dot" style="background: var(--green);"></span>Максимальный балл за задание</span>
+    <span><span class="dot" style="background: #666;"></span>0 баллов</span>
+    <span><span class="dot" style="background: var(--red);"></span>Сумма баллов</span>
+    <span><span class="dot" style="background: #FFD700;"></span>1 место</span>
+    <span><span class="dot" style="background: #C0C0C0;"></span>2 место</span>
+    <span><span class="dot" style="background: #CD7F32;"></span>3 место</span>
+  </div>
+
+ 
+  <section class="news-section">
+    <h2 class="section-title">Как всё проходило</h2>
+    <p class="news-lead">Олимпиада по программированию и информационной безопасности в рамках соревнования «Первый Полёт». Пять заданий, 120 минут, Python и КуМир.</p>
+
+    
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value">2</div>
+        <div class="stat-label">участников</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5</div>
+        <div class="stat-label">заданий</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">120</div>
+        <div class="stat-label">минут</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0</div>
+        <div class="stat-label">средний балл</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0</div>
+        <div class="stat-label">лучший результат</div>
+      </div>
+    </div>
+    -->
+
+    <!-- ТАЙМЛАЙН -->
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">20.12 · регистрация</div>
+        <div class="timeline-title">Открытие регистрации</div>
+        <div class="timeline-desc">Участники заполнили форму, получили ID и инструкцию. Всего зарегистрировалось 2 человек.</div>
+      </div>
+<!--
+      <div class="timeline-item">
+        <div class="timeline-date">29.12 · подготовка</div>
+        <div class="timeline-title">Проверка рабочих мест</div>
+        <div class="timeline-desc">Проверили IDLE, Python 3, КуМир с исполнителем Робот. Подготовили папки для сохранения решений и тестирующую систему.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">29.12 · 17:20</div>
+        <div class="timeline-title">Старт олимпиады</div>
+        <div class="timeline-desc">Участники получили задания. 120 минут на пять задач: сумма цифр, проверка пароля, шифр Цезаря, PIN-коды и безопасный коридор для Робота.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">29.12 · 19:00</div>
+        <div class="timeline-title">Окончание тура</div>
+        <div class="timeline-desc">Решения собраны. Задания 1, 3 и 4 проверены автоматически, задание 2 — вручную, задание 5 — по критериям.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">30.12 · 22:00</div>
+        <div class="timeline-title">Публикация предварительных результатов</div>
+        <div class="timeline-desc">Результаты опубликованы по ID участника. Открыт приём апелляций в течение 30 минут.</div>
+      </div>
+      -->
+
+    </div>
+
+    </div>
+
+  </section>
+
+  <!-- АПЕЛЛЯЦИЯ -->
+  <div class="appeal-cta">
+    <h2>Не согласны с результатом?</h2>
+    <p>Апелляция принимается в течение 24 часов после публикации предварительных результатов.</p>
+    <a href="appeal.html" class="btn">Подать апелляцию →</a>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
+  <p style="margin-top:0.5rem;">
+    По вопросам: <a href="mailto:perviypolet33@mail.ru">perviypolet33@mail.ru</a>
+  </p>
+</footer>
+
+</body>
+</html>
