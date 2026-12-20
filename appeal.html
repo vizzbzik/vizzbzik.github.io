@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Апелляция — Первый Полёт</title>
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #8b0a1f;
+    --black: #0a0a0a;
+    --dark: #141414;
+    --white: #ffffff;
+    --gray: #b8b8b8;
+    --green: #00E676;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--black) 0%, var(--red-dark) 100%);
+    border-bottom: 4px solid var(--red);
+    padding: 1.5rem 2rem;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--red); }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--red); }
+
+  .page-title {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .page-title .tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .page-title h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .page-title p {
+    color: var(--gray);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    flex: 1;
+  }
+
+  .info-box {
+    background: rgba(200, 16, 46, 0.08);
+    border-left: 4px solid var(--red);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    color: #e0e0e0;
+  }
+
+  .info-box strong {
+    color: var(--red);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .info-box ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-box li {
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .info-box li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* ФОРМА */
+  .appeal-form {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group label .required {
+    color: var(--white);
+    opacity: 0.6;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--black);
+    border: 2px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--red);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  .form-group select {
+    cursor: pointer;
+  }
+
+  .form-group select option {
+    background: var(--dark);
+    color: var(--white);
+  }
+
+  .form-group small {
+    display: block;
+    color: var(--gray);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--black);
+    border-radius: 6px;
+    border: 1px solid #2a2a2a;
+  }
+
+  .checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--red);
+    cursor: pointer;
+  }
+
+  .checkbox-group label {
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .btn-submit {
+    display: inline-block;
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 1.1rem 2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-submit:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .btn-back {
+    display: inline-block;
+    background: transparent;
+    color: var(--gray);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+  }
+
+  .btn-back:hover { color: var(--white); }
+
+  footer {
+    background: var(--dark);
+    border-top: 2px solid var(--red);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  footer a {
+    color: var(--red);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem 1.25rem; }
+    nav a { margin-left: 1rem; font-size: 0.85rem; }
+    .page-title h1 { font-size: 1.6rem; }
+    main { padding: 2rem 1.25rem; }
+    .appeal-form { padding: 1.5rem 1.25rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Первый<span>Полёт</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="olympiad.html">Олимпиада</a>
+      <a href="regulations.html">Регламент</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-title">
+  <div class="tag">Апелляция</div>
+  <h1>Подать апелляцию</h1>
+  <p>Если вы считаете, что проверка была проведена с ошибкой — заполните форму. Апелляция принимается в течение 30 минут после публикации предварительных результатов.</p>
+</div>
+
+<main>
+
+  <a href="olympiad.html" class="btn-back">← К странице олимпиады</a>
+
+  <div class="info-box">
+    <strong>Что важно знать</strong>
+    <ul>
+      <li>Апелляция рассматривает только возможные ошибки проверки.</li>
+      <li>Апелляция подаётся в письменной форме через эту форму.</li>
+      <li>Решение жюри по апелляции является окончательным.</li>
+      <li>Ответ придёт на указанный вами email в течение 24 часов.</li>
+    </ul>
+  </div>
+
+  <!-- ФОРМА -->
+  <!-- ВАЖНО: замените your@email.com на реальный email организаторов -->
+  <form class="appeal-form"
+        action="https://formsubmit.co/perviypolet33@mail.ru"
+        method="POST">
+
+    <!-- Настройки FormSubmit -->
+    <input type="hidden" name="_subject" value="Апелляция — Олимпиада «Первый Полёт»">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_next" value="https://vizzbzik.github.io/appeal.html?sent=1">
+    <input type="text" name="_honey" style="display:none">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">ФИО участника <span class="required">*</span></label>
+        <input type="text" id="name" name="ФИО" required placeholder="Иванов Иван Иванович">
+      </div>
+
+      <div class="form-group">
+        <label for="id">ID участника <span class="required">*</span></label>
+        <input type="text" id="id" name="ID участника" required placeholder="PP-2026-001">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email для ответа <span class="required">*</span></label>
+      <input type="email" id="email" name="Email для ответа" required placeholder="ivan@example.com">
+      <small>На этот адрес придёт решение жюри.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="task">Задание, по которому апелляция <span class="required">*</span></label>
+      <select id="task" name="Задание" required>
+        <option value="">— выберите задание —</option>
+        <option value="Задание 1 — Сумма цифр">Задание 1 — Сумма цифр</option>
+        <option value="Задание 2 — Проверка пароля">Задание 2 — Проверка пароля</option>
+        <option value="Задание 3 — Шифр Цезаря">Задание 3 — Шифр Цезаря</option>
+        <option value="Задание 4 — PIN-коды">Задание 4 — PIN-коды</option>
+        <option value="Задание 5 — Безопасный коридор">Задание 5 — Безопасный коридор</option>
+        <option value="Другое">Другое</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Опишите ситуацию <span class="required">*</span></label>
+      <textarea id="message" name="Описание" required
+        placeholder="Опишите, что именно вы считаете ошибочным: какой тест, какой вывод, что должно было быть. Чем конкретнее — тем быстрее рассмотрим."></textarea>
+      <small>Укажите номер теста, ожидаемый и полученный результат, если это возможно.</small>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="agree" name="Согласие" value="Да" required>
+      <label for="agree">
+        Я ознакомлен(а) с регламентом олимпиады и согласен(на) на обработку персональных данных для рассмотрения апелляции.
+      </label>
+    </div>
+
+    <button type="submit" class="btn-submit">Отправить апелляцию</button>
+  </form>
+
+</main>
+
+<footer>
+  <p>© 2026 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
+  <p style="margin-top:0.5rem;">
+    По вопросам: <a href="perviypolet33@mail.ru">perviypolet33@mail.ru</a>
+  </p>
+</footer>
+
+</body>
+</html>
