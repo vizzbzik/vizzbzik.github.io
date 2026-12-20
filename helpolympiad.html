@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инструкция для участников — Первый Полёт</title>
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #8b0a1f;
+    --black: #0a0a0a;
+    --dark: #141414;
+    --white: #ffffff;
+    --gray: #b8b8b8;
+    --green: #00E676;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--black) 0%, var(--red-dark) 100%);
+    border-bottom: 4px solid var(--red);
+    padding: 1.5rem 2rem;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--red); }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--red); }
+
+  .page-title {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .page-title .tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .page-title h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  .page-title p {
+    color: var(--gray);
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    flex: 1;
+  }
+
+  .toc {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .toc h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  .toc ol { padding-left: 1.25rem; }
+  .toc li { margin-bottom: 0.3rem; font-size: 0.95rem; }
+  .toc a { color: var(--gray); text-decoration: none; transition: color 0.2s; }
+  .toc a:hover { color: var(--white); }
+
+  section {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 90px;
+  }
+
+  section h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--red);
+    display: inline-block;
+  }
+
+  section p {
+    color: #e0e0e0;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  section ul, section ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+  }
+
+  section li { margin-bottom: 0.4rem; }
+  section li strong { color: var(--white); }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+    margin: 1rem 0;
+  }
+
+  .step-list li {
+    background: var(--dark);
+    border-left: 3px solid var(--red);
+    border-radius: 6px;
+    padding: 0.9rem 1.1rem 0.9rem 3rem;
+    margin-bottom: 0.6rem;
+    position: relative;
+    font-size: 0.92rem;
+  }
+
+  .step-list li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0.75rem;
+    top: 0.9rem;
+    width: 22px;
+    height: 22px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  .note {
+    background: rgba(200, 16, 46, 0.08);
+    border-left: 3px solid var(--red);
+    padding: 0.9rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .note strong { color: var(--red); }
+
+  .note-ok {
+    background: rgba(0, 230, 118, 0.08);
+    border-left: 3px solid var(--green);
+  }
+
+  .note-ok strong { color: var(--green); }
+
+  code {
+    background: var(--black);
+    border: 1px solid #2a2a2a;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.88em;
+    color: var(--red);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    background: var(--dark);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .checklist li {
+    padding: 0.5rem 0 0.5rem 1.75rem;
+    position: relative;
+    font-size: 0.92rem;
+    color: #e0e0e0;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .checklist li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .btn-back {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform 0.15s, background 0.15s;
+    margin-top: 1rem;
+  }
+
+  .btn-back:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+  }
+
+  footer {
+    background: var(--dark);
+    border-top: 2px solid var(--red);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  footer a { color: var(--red); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem 1.25rem; }
+    nav a { margin-left: 1rem; font-size: 0.85rem; }
+    .page-title h1 { font-size: 1.5rem; }
+    main { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Первый<span>Полёт</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="olympiad.html">Олимпиада</a>
+      <a href="regulations.html">Регламент</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-title">
+  <div class="tag">Инструкция</div>
+  <h1>Инструкция для участников</h1>
+  <p>Олимпиада по программированию и информационной безопасности · «Первый Полёт»</p>
+</div>
+
+<main>
+
+  <div class="toc">
+    <h3>Содержание</h3>
+    <ol>
+      <li><a href="#general">Общие правила</a></li>
+      <li><a href="#idle">Как запустить IDLE</a></li>
+      <li><a href="#save">Как сохранить файл</a></li>
+      <li><a href="#run">Как запустить программу</a></li>
+      <li><a href="#submit">Как отправить решение</a></li>
+      <li><a href="#kumir">Как работать в КуМир</a></li>
+      <li><a href="#check">Что проверить перед сдачей</a></li>
+      <li><a href="#important">Важно</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section id="general">
+    <h2>1. Общие правила</h2>
+    <p>1.1. Продолжительность олимпиады — <strong>120 минут</strong>.</p>
+    <p>1.2. Задания 1–4 выполняются на <strong>Python 3</strong> в среде <strong>IDLE</strong> на <strong>Windows 10/11</strong>.</p>
+    <p>1.3. Задание 5 выполняется в среде <strong>КуМир</strong> с исполнителем <strong>Робот</strong>.</p>
+    <p>1.4. Запрещено пользоваться интернетом, внешними носителями, общаться с другими участниками и использовать готовые решения.</p>
+    <p>1.5. При технической неисправности сразу сообщите организаторам.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="idle">
+    <h2>2. Как запустить IDLE</h2>
+    <ol class="step-list">
+      <li>Нажмите <strong>Пуск</strong> → введите <code>IDLE</code> → откройте <strong>IDLE (Python 3)</strong>.</li>
+      <li>В меню IDLE выберите <strong>File → New File</strong> — откроется окно для написания программы.</li>
+      <li>Напишите код решения в этом окне.</li>
+      <li>Сохраните файл: <strong>File → Save As</strong> (см. следующий раздел).</li>
+    </ol>
+  </section>
+
+  <!-- 3 -->
+  <section id="save">
+    <h2>3. Как сохранить файл</h2>
+    <ol class="step-list">
+      <li>В окне с кодом: <strong>File → Save As</strong>.</li>
+      <li>Выберите папку, которую указали организаторы (например, <code>C:\Olympiad\Ваш_ID\</code>).</li>
+      <li>Укажите имя файла строго по заданию:
+        <ul style="margin-top:0.5rem;">
+          <li><code>task1.py</code> — задание 1</li>
+          <li><code>task2.py</code> — задание 2</li>
+          <li><code>task3.py</code> — задание 3</li>
+          <li><code>task4.py</code> — задание 4</li>
+          <li><code>task5.kum</code> — задание 5</li>
+        </ul>
+      </li>
+      <li>Нажмите <strong>Сохранить</strong>.</li>
+    </ol>
+    <div class="note">
+      <strong>Важно.</strong> Имя файла должно совпадать точно: <code>task1.py</code>, а не <code>Task1.PY</code> или <code>задача1.py</code>. Расширение <code>.py</code> обязательно.
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="run">
+    <h2>4. Как запустить программу</h2>
+    <ol class="step-list">
+      <li>В окне с кодом нажмите <strong>Run → Run Module</strong> или клавишу <strong>F5</strong>.</li>
+      <li>Программа откроется в окне <strong>IDLE Shell</strong>.</li>
+      <li>Введите данные и нажмите <strong>Enter</strong>.</li>
+      <li>Убедитесь, что вывод совпадает с форматом из условия задания.</li>
+    </ol>
+    <div class="note">
+      <strong>Лишние строки нельзя.</strong> Не выводите «Введите число:», «Ответ:», «Программа завершена» — только результат.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="submit">
+    <h2>5. Как отправить решение</h2>
+    <ol class="step-list">
+      <li>Сохраните файл решения в указанную организаторами папку.</li>
+      <li>Откройте тестирующую систему так, как показали организаторы.</li>
+      <li>Выберите задание, прикрепите файл решения и отправьте его.</li>
+      <li>Можно отправлять решение несколько раз — засчитывается лучший результат.</li>
+      <li>После окончания времени отправка решений закрывается.</li>
+    </ol>
+  </section>
+
+  <!-- 6 -->
+  <section id="kumir">
+    <h2>6. Как работать в КуМир</h2>
+    <ol class="step-list">
+      <li>Запустите <strong>КуМир</strong> с рабочего стола или через меню <strong>Пуск</strong>.</li>
+      <li>Откройте задание с исполнителем <strong>Робот</strong>.</li>
+      <li>Напишите алгоритм в окне программы.</li>
+      <li>Проверьте работу с помощью кнопки запуска.</li>
+      <li>Добейтесь нужного расположения закрашенных клеток по условию.</li>
+      <li>Сохраните файл в указанную организаторами папку под именем <code>task5.kum</code>.</li>
+      <li>Сообщите организаторам, что задание 5 сохранено.</li>
+    </ol>
+    <div class="note note-ok">
+      <strong>Подсказка.</strong> В задании 5 проверяется конечный набор закрашенных клеток. Робот должен закончить работу в любой клетке коридора, если в условии не указано иное.
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="check">
+    <h2>7. Что проверить перед сдачей</h2>
+    <ul class="checklist">
+      <li>Файлы сохранены в нужной папке.</li>
+      <li>Имена файлов соответствуют требованиям: <code>task1.py</code>–<code>task4.py</code>, <code>task5.kum</code>.</li>
+      <li>Программы запускаются без ошибок.</li>
+      <li>Вывод строго соответствует условию — без лишних слов и строк.</li>
+      <li>Проверены примеры из условия.</li>
+      <li>Проверены граничные случаи (например, <code>0</code>, <code>999999</code>, пустая строка).</li>
+      <li>Задание 5 сохранено в КуМир.</li>
+      <li>В задании 5 закрашены только нужные клетки.</li>
+      <li>Решения заданий 1–4 отправлены в тестирующую систему.</li>
+    </ul>
+  </section>
+
+  <!-- 8 -->
+  <section id="important">
+    <h2>8. Важно</h2>
+    <p>8.1. Не закрывайте IDLE и КуМир до указания организаторов.</p>
+    <p>8.2. Не изменяйте настройки компьютера без разрешения.</p>
+    <p>8.3. Если не успеваете решить задание полностью — отправьте то, что работает.</p>
+    <p>8.4. Следите за временем: за <strong>10 минут</strong> до окончания рекомендуется завершить отправку решений.</p>
+    <p>8.5. При технической неисправности — сразу сообщите организаторам.</p>
+    <p>8.6. Нарушения фиксируются. Первое нарушение — предупреждение. Повторное или грубое — удаление с тура.</p>
+
+    <div class="note">
+      <strong>Контакты организаторов.</strong><br>
+      Email: <a href="mailto:perviypolet33@mail.ru" style="color: var(--red);">perviypolet33@mail.ru</a>
+    </div>
+  </section>
+
+  <a href="olympiad.html" class="btn-back">← К странице олимпиады</a>
+
+</main>
+
+<footer>
+  <p>© 2026 Первый Полёт · Олимпиада по программированию и информационной безопасности</p>
+  <p style="margin-top:0.5rem;">
+    По вопросам: <a href="mailto:perviypolet33@mail.ru">perviypolet33@mail.ru</a>
+  </p>
+</footer>
+
+</body>
+</html>
